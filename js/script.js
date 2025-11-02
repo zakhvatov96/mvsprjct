@@ -14,6 +14,15 @@
 
 'use strict';
 
+const advBlocks = document.querySelectorAll('.promo__adv img'),
+      promoBackground = document.querySelector('.promo__bg'),
+      promoGenre = promoBackground.querySelector('.promo__genre'),
+      moviesList = document.querySelector('.promo__interactive-list');
+
+      console.log(promoBackground);
+
+
+
 const movieDB = {
     movies: [
         "Логан",
@@ -23,4 +32,23 @@ const movieDB = {
         "Скотт Пилигрим против..."
     ]
 };
+
+advBlocks.forEach(img => {
+    img.remove();
+})
+
+promoBackground.style.backgroundImage = 'url("../img/bg.jpg")';
+
+promoGenre.textContent = 'ДРАМА';
+
+moviesList.innerHTML = '';
+
+movieDB.movies.sort();
+
+movieDB.movies.forEach((item,i) => {
+    moviesList.innerHTML += `<li class="promo__interactive-item">${i+1}. ${item.toUpperCase()}
+                            <div class="delete"></div> </li>`;
+});
+
+
 
