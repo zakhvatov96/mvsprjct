@@ -14,10 +14,16 @@
 
 'use strict';
 
-const advBlocks = document.querySelectorAll('.promo__adv img'),
+document.addEventListener('DOMContentLoaded', () => {
+    const advBlocks = document.querySelectorAll('.promo__adv img'),
       promoBackground = document.querySelector('.promo__bg'),
       promoGenre = promoBackground.querySelector('.promo__genre'),
-      moviesList = document.querySelector('.promo__interactive-list');
+      moviesList = document.querySelector('.promo__interactive-list'),
+      form = document.querySelector('form.add'),
+      formInput = form.querySelector('.adding__input'),
+      checkbox = document.querySelector('[type="checkbox"]');
+
+
 
       console.log(promoBackground);
 
@@ -25,30 +31,67 @@ const advBlocks = document.querySelectorAll('.promo__adv img'),
 
 const movieDB = {
     movies: [
-        "Логан",
-        "Лига справедливости",
-        "Ла-ла лэнд",
-        "Одержимость",
-        "Скотт Пилигрим против..."
+        'Логан',
+        'Лига справедливости',
+        'Ла-ла лэнд',
+        'Одержимость',
+        'Скотт Пилигрим против...'
     ]
 };
 
-advBlocks.forEach(img => {
+const deleteAdv = () => {
+    advBlocks.forEach(img => {
     img.remove();
-})
+});
+};
 
-promoBackground.style.backgroundImage = 'url("../img/bg.jpg")';
+const makeChanges = () => {
+    promoBackground.style.backgroundImage = 'url("../img/bg.jpg")';
+    promoGenre.textContent = 'ДРАМА';
+};
 
-promoGenre.textContent = 'ДРАМА';
 
-moviesList.innerHTML = '';
 
-movieDB.movies.sort();
+const createList = (data, parent) => {
+    parent.innerHTML = '';
 
-movieDB.movies.forEach((item,i) => {
-    moviesList.innerHTML += `<li class="promo__interactive-item">${i+1}. ${item.toUpperCase()}
-                            <div class="delete"></div> </li>`;
+    data.movies.sort();
+
+    data.movies.forEach((item,i) => {
+        moviesList.innerHTML += `<li class="promo__interactive-item">${i+1}. ${item.length > 21 ? item.slice(0, 21) + '...' : item}
+                                <div class="delete"></div> </li>`;
+    });
+
+    document.querySelectorAll('.delete').forEach((item,i) => {
+    item.addEventListener('click', (e)=>{
+         e.target.parentElement.remove();
+         data.movies.splice(i, 1);
+         createList(data,parent);
+    });
+    
+});   
+
+};
+
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (formInput.value) {
+        if(checkbox.checked) {
+            console.log('Added favourite movie');
+        }
+        movieDB.movies.push(formInput.value);
+        createList(movieDB, moviesList);
+        formInput.value = ''; 
+    }  
 });
 
 
 
+
+createList(movieDB, moviesList);
+makeChanges();
+deleteAdv();
+
+
+});
